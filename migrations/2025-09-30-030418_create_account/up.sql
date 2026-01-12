@@ -1,0 +1,9 @@
+-- Your SQL goes here
+CREATE TABLE account (
+    id BIGSERIAL PRIMARY KEY,
+    username VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    hashed_password TEXT NOT NULL,
+    verified BOOLEAN DEFAULT FALSE NOT NULL,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+)

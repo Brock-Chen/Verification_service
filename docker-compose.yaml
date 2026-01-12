@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:18
+    container_name: postgresSQL
+    volumes:
+      - db_data:/var/lib/postgresql
+    environment:
+      - POSTGRES_PASSWORD=brock1111
+      - POSTGRES_USER=Brock
+      - POSTGRES_DB=testDB
+
+  redis:
+    image: redis:8.0.4-alpine
+    container_name: redis_server
+
+  server:
+    build: ./
+    container_name: chat_auth_service
+    env_file:
+      - ./.env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  db_data:
